@@ -1,0 +1,558 @@
+
+/* =========================================
+   1. GENERAL STYLING
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #263445;
+    line-height: 1.6;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   2. HEADER
+========================================= */
+
+.main-header {
+    background: #173b63;
+    color: white;
+    padding: 18px 5%;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header-content h2 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.live-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.live-dot {
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+}
+
+
+/* =========================================
+   3. DASHBOARD CONTAINER
+========================================= */
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+.welcome-section {
+    margin-bottom: 30px;
+}
+
+.welcome-section h1 {
+    color: #173b63;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.welcome-section p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+
+/* =========================================
+   4. ORIGINAL FOUR DASHBOARD CARDS
+========================================= */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.menu-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+.menu-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.blue-icon {
+    background: #dbeafe;
+}
+
+.purple-icon {
+    background: #ede9fe;
+}
+
+.orange-icon {
+    background: #ffedd5;
+}
+
+.green-icon {
+    background: #dcfce7;
+}
+
+.menu-card h3 {
+    color: #173b63;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.menu-card p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.card-link {
+    color: #1d4e89;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   5. SYSTEM STATUS
+========================================= */
+
+.system-status {
+    margin-top: 25px;
+    padding: 15px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+.system-status p {
+    color: #166534;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   6. CONTENT PAGES
+========================================= */
+
+.content-view {
+    background: transparent;
+    padding-top: 5px;
+}
+
+.back-button {
+    background: #1d4e89;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.back-button:hover {
+    background: #173b63;
+}
+
+.page-heading {
+    color: #173b63;
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   7. LIVE READING CARDS
+========================================= */
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.reading-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.reading-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.reading-card h2 {
+    color: #173b63;
+    font-size: 27px;
+}
+
+.voltage-card {
+    border-left: 5px solid #3b82f6;
+}
+
+.current-card {
+    border-left: 5px solid #8b5cf6;
+}
+
+.power-card {
+    border-left: 5px solid #f97316;
+}
+
+.energy-card {
+    border-left: 5px solid #22c55e;
+}
+
+
+/* =========================================
+   8. GRAPH CONTAINER
+========================================= */
+
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.chart-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.chart-box h3 {
+    color: #173b63;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.chart-area {
+    position: relative;
+    height: 260px;
+    width: 100%;
+}
+
+
+/* =========================================
+   9. ELECTRICITY BILL CALCULATOR
+========================================= */
+
+.bill-content {
+    max-width: 650px;
+}
+
+.bill-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.bill-card label {
+    display: block;
+    color: #173b63;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.bill-card input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+.bill-card input:focus {
+    border-color: #1d4e89;
+    box-shadow: 0 0 0 2px rgba(29, 78, 137, 0.1);
+}
+
+.result-card {
+    background: #eff6ff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 5px;
+    text-align: center;
+}
+
+.result-card h3 {
+    color: #475569;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.result-card h2 {
+    color: #1d4e89;
+    font-size: 27px;
+}
+
+.bill-note {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   10. ENERGY HISTORY TABLE
+========================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.history-table th {
+    background: #173b63;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.history-table td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+}
+
+.history-table tr:hover {
+    background: #f8fafc;
+}
+
+
+/* =========================================
+   11. FAULT ALERT POPUP
+========================================= */
+
+.fault-popup {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    border: 1px solid #fecaca;
+    background: #fee2e2;
+    color: #991b1b;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.fault-popup[hidden] {
+    display: none !important;
+}
+
+.fault-popup strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.fault-popup p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.fault-popup button {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.fault-popup.danger {
+    background: #fee2e2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+.fault-popup.warning {
+    background: #fef3c7;
+    border-color: #fcd34d;
+    color: #92400e;
+}
+
+.fault-popup.normal {
+    background: #dcfce7;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+
+
+/* =========================================
+   12. FAULT DETECTION TEST SECTION
+========================================= */
+
+.fault-test-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 22px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.fault-test-section h3 {
+    color: #173b63;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.fault-test-section p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.fault-test-section button {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 18px;
+    background: #1d4e89;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.fault-test-section button:hover {
+    background: #173b63;
+}
+
+
+/* =========================================
+   13. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .dashboard-container {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .header-content h2 {
+        font-size: 17px;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+
+    .cards-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .fault-test-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .fault-test-section button {
+        width: 100%;
+    }
+
+    .fault-popup {
+        padding: 12px;
+    }
+
+    .page-heading {
+        font-size: 21px;
+    }
+
+}

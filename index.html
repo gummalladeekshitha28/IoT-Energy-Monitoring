@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IoT Energy Monitoring System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}?v=9">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="header-content">
+            <h2>IoT Energy Monitoring System</h2>
+
+            <div class="live-label">
+                <span class="live-dot"></span>
+                Live Monitoring
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- FAULT ALERT POPUP -->
+        <div id="faultPopup" class="fault-popup" hidden>
+            <div>
+                <strong id="faultTitle">FAULT DETECTED</strong>
+                <p id="faultPopupMessage"></p>
+            </div>
+
+            <button id="closeFaultAlert"
+                    type="button"
+                    aria-label="Close alert">
+                ×
+            </button>
+        </div>
+
+        <!-- HOME DASHBOARD -->
+        <section id="homeView">
+
+            <div class="welcome-section">
+                <h1>Welcome to Energy Monitoring</h1>
+                <p>
+                    Monitor electricity usage, analyze readings
+                    and calculate your electricity bill.
+                </p>
+            </div>
+
+            <!-- ORIGINAL FOUR DASHBOARD CARDS -->
+            <div class="menu-grid">
+
+                <div class="menu-card"
+                     data-target="liveView">
+
+                    <div class="menu-icon blue-icon">⚡</div>
+
+                    <h3>Live Energy Readings</h3>
+
+                    <p>View real-time voltage, current, power and energy.</p>
+
+                    <span class="card-link">View Details →</span>
+                </div>
+
+                <div class="menu-card"
+                     data-target="graphsView">
+
+                    <div class="menu-icon purple-icon">📊</div>
+
+                    <h3>Energy Monitoring Graphs</h3>
+
+                    <p>Analyze electricity usage through graphs.</p>
+
+                    <span class="card-link">View Graphs →</span>
+                </div>
+
+                <div class="menu-card"
+                     data-target="billView">
+
+                    <div class="menu-icon orange-icon">🧾</div>
+
+                    <h3>Electricity Bill Calculator</h3>
+
+                    <p>Calculate your estimated electricity bill.</p>
+
+                    <span class="card-link">Calculate Bill →</span>
+                </div>
+
+                <div class="menu-card"
+                     data-target="historyView">
+
+                    <div class="menu-icon green-icon">📁</div>
+
+                    <h3>Energy Reading History</h3>
+
+                    <p>View previously recorded energy readings.</p>
+
+                    <span class="card-link">View History →</span>
+                </div>
+
+            </div>
+
+            <!-- FAULT TEST BUTTON -->
+            <div class="fault-test-section">
+
+                <div>
+                    <h3>Fault Detection Testing</h3>
+                    <p>
+                        Test overvoltage, undervoltage
+                        and overcurrent conditions.
+                    </p>
+                </div>
+
+                <button id="testFaultButton" type="button">
+                    ⚠️ Test Fault
+                </button>
+
+            </div>
+
+            <div class="system-status">
+                <p>
+                    <span class="live-dot"></span>
+                    Monitoring System Active
+                </p>
+            </div>
+
+        </section>
+
+        <!-- LIVE READINGS VIEW -->
+        <section id="liveView" class="content-view"
+                 style="display:none;">
+
+            <button class="back-button" type="button">
+                ← Back to Dashboard
+            </button>
+
+            <h2 class="page-heading">Live Energy Readings</h2>
+
+            <div class="cards-container">
+
+                <div class="reading-card voltage-card">
+                    <h3>Voltage</h3>
+                    <h2><span id="voltage">0</span> V</h2>
+                </div>
+
+                <div class="reading-card current-card">
+                    <h3>Current</h3>
+                    <h2><span id="current">0</span> A</h2>
+                </div>
+
+                <div class="reading-card power-card">
+                    <h3>Power</h3>
+                    <h2><span id="power">0</span> W</h2>
+                </div>
+
+                <div class="reading-card energy-card">
+                    <h3>Energy</h3>
+                    <h2><span id="energy">0</span> kWh</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- GRAPHS VIEW -->
+        <section id="graphsView" class="content-view"
+                 style="display:none;">
+
+            <button class="back-button" type="button">
+                ← Back to Dashboard
+            </button>
+
+            <h2 class="page-heading">Energy Monitoring Graphs</h2>
+
+            <div class="charts-container">
+
+                <div class="chart-box">
+                    <h3>Voltage Monitoring</h3>
+                    <div class="chart-area">
+                        <canvas id="voltageChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-box">
+                    <h3>Current Monitoring</h3>
+                    <div class="chart-area">
+                        <canvas id="currentChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-box">
+                    <h3>Power Monitoring</h3>
+                    <div class="chart-area">
+                        <canvas id="powerChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-box">
+                    <h3>Energy Consumption</h3>
+                    <div class="chart-area">
+                        <canvas id="energyChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BILL CALCULATOR VIEW -->
+        <section id="billView" class="content-view"
+                 style="display:none;">
+
+            <button class="back-button" type="button">
+                ← Back to Dashboard
+            </button>
+
+            <h2 class="page-heading">
+                Electricity Bill Calculator
+            </h2>
+
+            <div class="bill-content">
+
+                <div class="bill-card">
+
+                    <label for="unitRate">
+                        Electricity Rate per Unit (₹)
+                    </label>
+
+                    <input type="number"
+                           id="unitRate"
+                           placeholder="Enter rate"
+                           min="0"
+                           step="any">
+
+                    <label for="billEnergy">
+                        Energy Consumption (kWh)
+                    </label>
+
+                    <input type="number"
+                           id="billEnergy"
+                           placeholder="Enter units"
+                           min="0"
+                           step="any">
+
+                    <div class="result-card">
+                        <h3>Estimated Electricity Bill</h3>
+                        <h2 id="estimatedBill">₹ 0.00</h2>
+                    </div>
+
+                </div>
+
+                <p class="bill-note">
+                    This is an estimated bill based on
+                    the unit rate and energy consumption entered.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- HISTORY VIEW -->
+        <section id="historyView" class="content-view"
+                 style="display:none;">
+
+            <button class="back-button" type="button">
+                ← Back to Dashboard
+            </button>
+
+            <h2 class="page-heading">Energy Reading History</h2>
+
+            <div class="table-container">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Voltage (V)</th>
+                            <th>Current (A)</th>
+                            <th>Power (W)</th>
+                            <th>Energy (kWh)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='script.js') }}?v=9"></script>
+
+</body>
+</html>
