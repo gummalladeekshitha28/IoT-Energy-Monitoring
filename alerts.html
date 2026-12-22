@@ -1,0 +1,188 @@
+
+{% extends "base.html" %}
+
+{% block title %}Alerts | IoT Energy Monitoring{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADING -->
+<div class="page-heading">
+    <div>
+        <h1>Fault Alerts</h1>
+        <p>View and manage detected electrical faults.</p>
+    </div>
+
+    <button type="button"
+            class="primary-button"
+            onclick="loadAlerts()">
+        Refresh Alerts
+    </button>
+</div>
+
+
+<!-- ALERT INFORMATION -->
+<div class="project-information">
+    <h2>Alert Management</h2>
+    <p>
+        Monitor newly detected electrical faults and review
+        previously resolved alerts in separate sections.
+    </p>
+</div>
+
+
+<!-- ALERT SUMMARY CARDS -->
+<div class="alert-summary-grid">
+
+    <div class="alert-summary-card active-summary">
+
+        <div class="alert-summary-icon">!</div>
+
+        <div class="alert-summary-details">
+            <p>ACTIVE ALERTS</p>
+            <h2 id="activeAlertsCount">0</h2>
+            <span>Unresolved electrical faults</span>
+        </div>
+
+    </div>
+
+    <div class="alert-summary-card resolved-summary">
+
+        <div class="alert-summary-icon">✓</div>
+
+        <div class="alert-summary-details">
+            <p>RESOLVED ALERTS</p>
+            <h2 id="resolvedAlertsCount">0</h2>
+            <span>Successfully resolved faults</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FAULT SEVERITY GUIDE -->
+<div class="project-information severity-section">
+
+    <h2>Fault Severity Guide</h2>
+
+    <p>
+        Understand the voltage conditions detected by the system.
+    </p>
+
+    <div class="severity-grid">
+
+        <div class="severity-card undervoltage-card">
+
+            <h3>Undervoltage</h3>
+
+            <h2>Below 50 V</h2>
+
+            <p>Low voltage condition detected.</p>
+
+        </div>
+
+
+        <div class="severity-card overvoltage-card">
+
+            <h3>Overvoltage</h3>
+
+            <h2>Above 150 V</h2>
+
+            <p>High voltage condition detected.</p>
+
+        </div>
+
+
+        <div class="severity-card normal-card">
+
+            <h3>Normal</h3>
+
+            <h2>50–150 V</h2>
+
+            <p>Voltage is within the configured normal range.</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- NEW ALERTS SECTION -->
+<div class="project-information table-container">
+
+    <h2>New Alerts</h2>
+
+    <p>Currently active electrical fault alerts.</p>
+
+    <div class="table-responsive">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date &amp; Time</th>
+                    <th>Fault Type</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="newAlertsTable">
+
+                <tr>
+                    <td colspan="6" class="empty-message">
+                        Loading new alerts...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- RESOLVED ALERTS SECTION -->
+<div class="project-information table-container">
+
+    <h2>Resolved Alerts</h2>
+
+    <p>Previously detected faults that have been resolved.</p>
+
+    <div class="table-responsive">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date &amp; Time</th>
+                    <th>Fault Type</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="resolvedAlertsTable">
+
+                <tr>
+                    <td colspan="6" class="empty-message">
+                        Loading resolved alerts...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

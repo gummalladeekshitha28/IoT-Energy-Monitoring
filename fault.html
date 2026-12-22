@@ -1,0 +1,117 @@
+
+{% extends "base.html" %}
+
+{% block title %}Fault Detection | IoT Energy Monitoring{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Fault Detection</h1>
+        <p>Identify abnormal electrical conditions.</p>
+    </div>
+
+    <span class="status-badge">System Monitoring</span>
+
+</div>
+
+
+<!-- Fault Detection Information -->
+
+<div class="project-information">
+
+    <h2>Electrical Fault Monitoring</h2>
+
+    <p>
+        This module checks electrical readings and identifies
+        abnormal conditions such as overvoltage, undervoltage
+        and overcurrent.
+    </p>
+
+</div>
+
+
+<!-- Fault Test Section -->
+
+<div class="project-information fault-section">
+
+    <div class="card-icon">⚠️</div>
+
+    <h2>Test Fault Detection</h2>
+
+    <p>
+        Click the button below to simulate an electrical fault
+        and check whether the system can detect it.
+    </p>
+
+    <button type="button"
+            class="primary-button"
+            id="testFaultButton">
+
+        Test Fault Detection
+
+    </button>
+
+    <div id="faultResult" class="fault-result">
+
+        No fault test performed yet.
+
+    </div>
+
+</div>
+
+
+<!-- Fault Alert Popup -->
+
+<div id="faultPopup" class="fault-popup" style="display: none;">
+
+    <div class="fault-popup-content">
+
+        <div class="card-icon">🚨</div>
+
+        <h2 id="faultTitle">Fault Detected!</h2>
+
+        <p id="faultPopupMessage"></p>
+
+        <button type="button"
+                class="primary-button"
+                id="closeFaultAlert">
+
+            Close
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- Fault Types -->
+
+<div class="project-information">
+
+    <h2>Types of Faults</h2>
+
+    <ul>
+
+        <li>
+            <strong>Overvoltage:</strong>
+            Voltage is higher than the permitted limit.
+        </li>
+
+        <li>
+            <strong>Undervoltage:</strong>
+            Voltage is lower than the permitted limit.
+        </li>
+
+        <li>
+            <strong>Overcurrent:</strong>
+            Current is higher than the permitted limit.
+        </li>
+
+    </ul>
+
+</div>
+
+{% endblock %}

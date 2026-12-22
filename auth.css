@@ -1,0 +1,158 @@
+
+/* =====================================
+   LOGIN AND REGISTRATION PAGE
+===================================== */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #172b4d, #2874c7);
+}
+
+
+/* =====================================
+   AUTHENTICATION CONTAINER
+===================================== */
+
+.auth-container {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 40px 35px;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+
+/* =====================================
+   ICON AND HEADING
+===================================== */
+
+.auth-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.auth-container h1 {
+    color: #172b4d;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    color: #7b899b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+
+/* =====================================
+   FORM
+===================================== */
+
+.auth-container form {
+    text-align: left;
+}
+
+.auth-container .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-container .form-group label {
+    display: block;
+    color: #34465d;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.auth-container .form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.auth-container .form-group input:focus {
+    border-color: #2874c7;
+}
+
+
+/* =====================================
+   AUTHENTICATION BUTTON
+===================================== */
+
+.auth-button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+    font-size: 15px;
+}
+
+
+/* =====================================
+   LOGIN AND REGISTER LINKS
+===================================== */
+
+.auth-switch {
+    color: #718096;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+.auth-switch a {
+    color: #2874c7;
+    font-weight: bold;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   FLASH MESSAGES
+===================================== */
+
+.auth-container .flash-message {
+    text-align: left;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.auth-container .flash-message.success {
+    background: #e4f6eb;
+    color: #21834b;
+}
+
+.auth-container .flash-message.error {
+    background: #fde8e7;
+    color: #c0392b;
+}
+
+
+/* =====================================
+   MOBILE DESIGN
+===================================== */
+
+@media (max-width: 480px) {
+
+    .auth-container {
+        padding: 30px 22px;
+    }
+
+    .auth-container h1 {
+        font-size: 23px;
+    }
+
+}

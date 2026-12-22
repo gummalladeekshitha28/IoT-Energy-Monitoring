@@ -1,0 +1,201 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | IoT Energy Monitoring{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Dashboard</h1>
+        <p>Welcome to your Intelligent IoT Energy Monitoring System.</p>
+    </div>
+
+    <span class="status-badge">● System Ready</span>
+
+</div>
+
+<!-- ORIGINAL DASHBOARD MODULE CARDS -->
+
+<div class="dashboard-cards">
+
+    <a href="{{ url_for('live_monitoring') }}" class="dashboard-card">
+        <div class="card-icon">📊</div>
+        <h3>Live Energy Readings</h3>
+        <p>Monitor voltage, current, power and energy consumption.</p>
+        <span class="card-link">Open Module →</span>
+    </a>
+
+    <a href="{{ url_for('graphs') }}" class="dashboard-card">
+        <div class="card-icon">📈</div>
+        <h3>Energy Graphs</h3>
+        <p>View graphical representations of energy readings.</p>
+        <span class="card-link">Open Module →</span>
+    </a>
+
+    <a href="{{ url_for('alerts_page') }}" class="dashboard-card">
+        <div class="card-icon">🔔</div>
+        <h3>Alerts</h3>
+        <p>View and manage detected electrical fault alerts.</p>
+        <span class="card-link">Open Module →</span>
+    </a>
+
+    <a href="{{ url_for('bill_calculator') }}" class="dashboard-card">
+        <div class="card-icon">💰</div>
+        <h3>Bill Calculator</h3>
+        <p>Estimate electricity costs using energy consumption.</p>
+        <span class="card-link">Open Module →</span>
+    </a>
+
+    <a href="{{ url_for('history_page') }}" class="dashboard-card">
+        <div class="card-icon">📋</div>
+        <h3>Reading History</h3>
+        <p>View previously recorded energy readings.</p>
+        <span class="card-link">Open Module →</span>
+    </a>
+
+</div>
+
+
+<!-- SYSTEM STATUS SECTION -->
+
+<div class="system-status-section">
+
+    <h2>System Status</h2>
+
+    <p>Current monitoring information and system activity.</p>
+
+    <div class="system-status-grid">
+
+        <div class="system-status-card">
+            <h3>Connection Status</h3>
+            <p id="connectionStatus">Checking...</p>
+        </div>
+
+        <div class="system-status-card">
+            <h3>Voltage</h3>
+            <p><span id="dashboardVoltage">--</span> V</p>
+        </div>
+
+        <div class="system-status-card">
+            <h3>Current</h3>
+            <p><span id="dashboardCurrent">--</span> A</p>
+        </div>
+
+        <div class="system-status-card">
+            <h3>Power</h3>
+            <p><span id="dashboardPower">--</span> W</p>
+        </div>
+
+        <div class="system-status-card">
+            <h3>Energy</h3>
+            <p><span id="dashboardEnergy">--</span> kWh</p>
+        </div>
+
+        <div class="system-status-card">
+            <h3>Total Readings</h3>
+            <p id="totalReadings">0</p>
+        </div>
+
+        <div class="system-status-card">
+            <h3>Active Alerts</h3>
+            <p id="activeAlerts">0</p>
+        </div>
+
+    </div>
+
+    <p class="simulation-note">
+        Note: The displayed readings are currently generated through software simulation.
+    </p>
+
+</div>
+
+
+<!-- PROJECT INFORMATION -->
+
+<div class="project-information">
+
+    <h2>About the Project</h2>
+
+    <p>
+        The Intelligent IoT Energy Monitoring and Fault Detection System
+        monitors electrical parameters, stores energy readings,
+        displays graphical information, detects abnormal conditions
+        and estimates electricity bills.
+    </p>
+
+    <p>
+        <strong>Current Development Mode:</strong>
+        Software simulation using generated readings.
+    </p>
+
+</div>
+
+
+<!-- DASHBOARD STATUS UPDATE SCRIPT -->
+
+<script>
+
+async function updateDashboardStatus() {
+
+    try {
+
+        const response = await fetch("/api/dashboard-summary", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch dashboard data");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("connectionStatus").textContent =
+            data.connection_status || "Unknown";
+
+        document.getElementById("totalReadings").textContent =
+            data.total_readings ?? 0;
+
+        document.getElementById("activeAlerts").textContent =
+            data.active_alerts ?? 0;
+
+        if (data.latest_reading) {
+
+            document.getElementById("dashboardVoltage").textContent =
+                Number(data.latest_reading.voltage).toFixed(2);
+
+            document.getElementById("dashboardCurrent").textContent =
+                Number(data.latest_reading.current).toFixed(2);
+
+            document.getElementById("dashboardPower").textContent =
+                Number(data.latest_reading.power).toFixed(2);
+
+            document.getElementById("dashboardEnergy").textContent =
+                Number(data.latest_reading.energy).toFixed(4);
+
+        } else {
+
+            document.getElementById("connectionStatus").textContent =
+                "Waiting for readings";
+
+        }
+
+    } catch (error) {
+
+        document.getElementById("connectionStatus").textContent =
+            "Connection Error";
+
+        console.error("Dashboard status error:", error);
+
+    }
+
+}
+
+updateDashboardStatus();
+
+setInterval(updateDashboardStatus, 5000);
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,118 @@
+
+{% extends "base.html" %}
+
+{% block title %}Live Readings | IoT Energy Monitoring{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Live Energy Readings</h1>
+        <p>Monitor electrical parameters in real time.</p>
+    </div>
+
+    <span class="status-badge" id="connectionStatus">
+        ● Connecting...
+    </span>
+
+</div>
+
+
+<!-- Reading Cards -->
+
+<div class="dashboard-cards reading-cards">
+
+    <!-- Voltage -->
+
+    <div class="dashboard-card reading-card">
+
+        <div class="card-icon">⚡</div>
+
+        <h3>Voltage</h3>
+
+        <div class="reading-value">
+            <span id="voltage">--</span>
+            <span class="reading-unit">V</span>
+        </div>
+
+        <p>Electrical voltage</p>
+
+    </div>
+
+
+    <!-- Current -->
+
+    <div class="dashboard-card reading-card">
+
+        <div class="card-icon">🔌</div>
+
+        <h3>Current</h3>
+
+        <div class="reading-value">
+            <span id="current">--</span>
+            <span class="reading-unit">A</span>
+        </div>
+
+        <p>Electrical current</p>
+
+    </div>
+
+
+    <!-- Power -->
+
+    <div class="dashboard-card reading-card">
+
+        <div class="card-icon">📊</div>
+
+        <h3>Power</h3>
+
+        <div class="reading-value">
+            <span id="power">--</span>
+            <span class="reading-unit">W</span>
+        </div>
+
+        <p>Power consumption</p>
+
+    </div>
+
+
+    <!-- Energy -->
+
+    <div class="dashboard-card reading-card">
+
+        <div class="card-icon">🔋</div>
+
+        <h3>Energy</h3>
+
+        <div class="reading-value">
+            <span id="energy">--</span>
+            <span class="reading-unit">kWh</span>
+        </div>
+
+        <p>Total energy consumption</p>
+
+    </div>
+
+</div>
+
+
+<!-- Information Section -->
+
+<div class="project-information">
+
+    <h2>Monitoring Information</h2>
+
+    <p>
+        The system continuously updates voltage, current, power
+        and energy readings. These readings are currently generated
+        using software simulation.
+    </p>
+
+    <p>
+        <strong>Update interval:</strong> Every 3 seconds
+    </p>
+
+</div>
+
+{% endblock %}

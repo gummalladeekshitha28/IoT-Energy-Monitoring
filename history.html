@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}
+
+{% block title %}Reading History | IoT Energy Monitoring{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Reading History</h1>
+        <p>View previously recorded electrical readings.</p>
+    </div>
+
+    <button type="button"
+            class="primary-button"
+            onclick="loadHistory()">
+
+        Refresh History
+
+    </button>
+
+</div>
+
+
+<!-- History Information -->
+
+<div class="project-information">
+
+    <h2>Energy Reading Records</h2>
+
+    <p>
+        The system stores generated electrical readings in the
+        database. You can view the previously recorded values here.
+    </p>
+
+</div>
+
+
+<!-- History Table -->
+
+<div class="project-information table-container">
+
+    <h2>Previous Readings</h2>
+
+    <div class="table-responsive">
+
+        <table class="data-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Date & Time</th>
+
+                    <th>Voltage (V)</th>
+
+                    <th>Current (A)</th>
+
+                    <th>Power (W)</th>
+
+                    <th>Energy (kWh)</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="historyTable">
+
+                <tr>
+
+                    <td colspan="6" class="empty-message">
+                        Loading reading history...
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

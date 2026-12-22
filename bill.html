@@ -1,0 +1,123 @@
+
+{% extends "base.html" %}
+
+{% block title %}Bill Calculator | IoT Energy Monitoring{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Electricity Bill Calculator</h1>
+        <p>Calculate your estimated electricity charges.</p>
+    </div>
+
+    <span class="status-badge">Bill Estimation</span>
+
+</div>
+
+
+<!-- Bill Calculator -->
+
+<div class="project-information bill-section">
+
+    <div class="card-icon">💰</div>
+
+    <h2>Calculate Electricity Bill</h2>
+
+    <p>
+        Enter the electricity rate per unit to calculate
+        your estimated electricity bill.
+    </p>
+
+
+    <div class="form-group">
+
+        <label for="unitRate">
+            Electricity Rate (₹ per unit)
+        </label>
+
+        <input
+            type="number"
+            id="unitRate"
+            min="0"
+            step="0.01"
+            value="0.33"
+            placeholder="Enter rate per unit"
+        >
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="billEnergy">
+            Energy Consumption (kWh)
+        </label>
+
+        <input
+            type="number"
+            id="billEnergy"
+            min="0"
+            step="0.001"
+            placeholder="Enter energy consumption"
+        >
+
+    </div>
+
+
+    <button type="button"
+            class="primary-button"
+            onclick="calculateBill()">
+
+        Calculate Bill
+
+    </button>
+
+
+    <!-- Result -->
+
+    <div class="bill-result">
+
+        <h3>Estimated Electricity Bill</h3>
+
+        <div class="bill-amount">
+
+            ₹ <span id="estimatedBill">0.00</span>
+
+        </div>
+
+        <p>
+            This is an estimated amount based on the values entered.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- Bill Information -->
+
+<div class="project-information">
+
+    <h2>How is the Bill Calculated?</h2>
+
+    <p>
+        Electricity Bill = Energy Consumption × Rate per Unit
+    </p>
+
+    <p>
+        <strong>Example:</strong>
+        If energy consumption is 10 kWh and the rate is ₹5 per unit,
+        the estimated bill is ₹50.
+    </p>
+
+    <p>
+        Note: The default rate of ₹0.33 is only a sample value.
+        Enter your applicable electricity tariff for a more useful estimate.
+    </p>
+
+</div>
+
+
+{% endblock %}

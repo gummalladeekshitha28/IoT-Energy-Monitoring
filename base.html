@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}IoT Energy Monitoring System{% endblock %}
+    </title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}?v=11">
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Main JavaScript -->
+    <script defer
+            src="{{ url_for('static', filename='script.js') }}?v=12">
+    </script>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="main-header">
+
+        <div class="header-content">
+
+            <div class="brand">
+
+                <span class="brand-icon">⚡</span>
+
+                <span>
+                    IoT Energy Monitoring System
+                </span>
+
+            </div>
+
+            <div class="user-info">
+
+                <span>
+                    Welcome, {{ session.get('username', 'User') }}
+                </span>
+
+                <a href="{{ url_for('logout') }}"
+                   class="logout-button">
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN LAYOUT -->
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <h3 class="sidebar-heading">
+                MAIN MENU
+            </h3>
+
+            <nav class="sidebar-menu">
+
+                <!-- Dashboard -->
+                <a href="{{ url_for('dashboard') }}"
+                   class="menu-link {% if active_page == 'dashboard' %}active{% endif %}">
+
+                    <span>🏠</span>
+                    <span>Dashboard</span>
+
+                </a>
+
+                <!-- Live Readings -->
+                <a href="{{ url_for('live_monitoring') }}"
+                   class="menu-link {% if active_page == 'live' %}active{% endif %}">
+
+                    <span>📊</span>
+                    <span>Live Readings</span>
+
+                </a>
+
+                <!-- Graphs -->
+                <a href="{{ url_for('graphs') }}"
+                   class="menu-link {% if active_page == 'graphs' %}active{% endif %}">
+
+                    <span>📈</span>
+                    <span>Energy Graphs</span>
+
+                </a>
+
+                <!-- Alerts -->
+                <a href="{{ url_for('alerts_page') }}"
+                   class="menu-link {% if active_page == 'alerts' %}active{% endif %}">
+
+                    <span>🔔</span>
+                    <span>Alerts</span>
+
+                </a>
+
+                <!-- Bill Calculator -->
+                <a href="{{ url_for('bill_calculator') }}"
+                   class="menu-link {% if active_page == 'bill' %}active{% endif %}">
+
+                    <span>💰</span>
+                    <span>Bill Calculator</span>
+
+                </a>
+
+                <!-- History -->
+                <a href="{{ url_for('history_page') }}"
+                   class="menu-link {% if active_page == 'history' %}active{% endif %}">
+
+                    <span>📋</span>
+                    <span>Reading History</span>
+
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- PAGE CONTENT -->
+
+        <main class="main-content">
+
+            {% block content %}
+
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
